@@ -33,6 +33,45 @@ public final class ValidationRuleHelper {
         return "@NotNull(groups = CreateGroup.class)";
     }
 
+    /**
+     * 生成新增入参的必填约束，不指定校验分组。
+     *
+     * @param column 列元数据
+     * @return 新增必填约束；非必填或跳过列时为空
+     */
+    public String addRequiredAnnotation(ColumnInfo column) {
+        if (!shouldValidateRequired(column)) {
+            return "";
+        }
+        if ("String".equals(column.getJavaType())) {
+            return "@NotBlank";
+        }
+        return "@NotNull";
+    }
+
+    /**
+     * 生成新增入参的 OpenAPI 必填标记。
+     *
+     * @param column 列元数据
+     * @return OpenAPI requiredMode 参数；非必填或跳过列时为空
+     */
+    public String addSchemaRequiredMode(ColumnInfo column) {
+        if (!shouldValidateRequired(column)) {
+            return "";
+        }
+        return ", requiredMode = Schema.RequiredMode.REQUIRED";
+    }
+
+    /**
+     * 返回新增入参的字段描述，不添加 save DTO 的新增必填后缀。
+     *
+     * @param column 列元数据
+     * @return 字段注释
+     */
+    public String addSchemaDescription(ColumnInfo column) {
+        return column.getColumnComment() == null ? "" : column.getColumnComment();
+    }
+
     public String sizeAnnotation(ColumnInfo column) {
         if (!"String".equals(column.getJavaType()) || column.getLength() <= 0) {
             return "";

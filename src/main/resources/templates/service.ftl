@@ -2,7 +2,9 @@ package ${config.getServicePackage()};
 
 import com.g2rain.common.model.PageData;
 import com.g2rain.common.model.PageSelectListDto;
+import ${config.getDtoPackage()}.${table.entityName}AddDto;
 import ${config.getDtoPackage()}.${table.entityName}Dto;
+import ${config.getDtoPackage()}.${table.entityName}EditDto;
 import ${config.getDtoPackage()}.${table.entityName}SelectDto;
 import ${config.getVoPackage()}.${table.entityName}Vo;
 
@@ -39,6 +41,22 @@ public interface ${table.entityName}Service {
      * @return 操作结果（影响行数）
      */
     ${table.primaryKey.javaType} save(${table.entityName}Dto dto);
+
+    /**
+     * 新增数据。
+     *
+     * @param addDto 新增入参
+     * @return 新增记录的主键
+     */
+    ${table.primaryKey.javaType} add(${table.entityName}AddDto addDto);
+
+    /**
+     * 修改数据；只传要修改的字段，未传的字段不修改。
+     *
+     * @param editDto 修改入参
+     * @return 修改记录的主键
+     */
+    ${table.primaryKey.javaType} edit(${table.entityName}EditDto editDto);
 
     /**
      * 根据 ID 删除数据

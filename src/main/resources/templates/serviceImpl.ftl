@@ -12,7 +12,9 @@ import com.g2rain.common.validation.Validations;
 import ${config.getConverterPackage()}.${table.entityName}Converter;
 import ${config.getDaoPackage()}.${table.entityName}Dao;
 import ${config.getPoPackage()}.${table.entityName}Po;
+import ${config.getDtoPackage()}.${table.entityName}AddDto;
 import ${config.getDtoPackage()}.${table.entityName}Dto;
+import ${config.getDtoPackage()}.${table.entityName}EditDto;
 import ${config.getDtoPackage()}.${table.entityName}SelectDto;
 import ${config.getServicePackage()}.${table.entityName}Service;
 import ${config.getVoPackage()}.${table.entityName}Vo;
@@ -61,14 +63,36 @@ public class ${table.entityName}ServiceImpl implements ${table.entityName}Servic
 
     @Override
     public PageData<${table.entityName}Vo> selectPage(PageSelectListDto<${table.entityName}SelectDto> selectDto) {
-        Page<${table.entityName}Po> page = PageContext.of(selectDto.getPageNum(), selectDto.getPageSize(), () -> {
-            ${table.entityNameLower}Dao.selectList(selectDto.getQuery());
-        });
+        Page<${table.entityName}Po> page = PageContext.of(selectDto.getPageNum(), selectDto.getPageSize(), () ->
+            ${table.entityNameLower}Dao.selectList(selectDto.getQuery())
+        );
         List<${table.entityName}Vo> result = page.getResult()
             .stream()
             .map(${table.entityName}Converter.INSTANCE::po2vo)
             .toList();
         return PageData.of(page.getPageNum(), page.getPageSize(), page.getTotal(), result);
+    }
+
+    /**
+     * 新增数据。
+     *
+     * @param addDto 新增入参
+     * @return 新增记录的主键
+     */
+    @Override
+    public ${table.primaryKey.javaType} add(${table.entityName}AddDto addDto) {
+        return save(${table.entityName}Converter.INSTANCE.add2dto(addDto));
+    }
+
+    /**
+     * 修改数据；只传要修改的字段，未传的字段不修改。
+     *
+     * @param editDto 修改入参
+     * @return 修改记录的主键
+     */
+    @Override
+    public ${table.primaryKey.javaType} edit(${table.entityName}EditDto editDto) {
+        return save(${table.entityName}Converter.INSTANCE.edit2dto(editDto));
     }
 
     @Override

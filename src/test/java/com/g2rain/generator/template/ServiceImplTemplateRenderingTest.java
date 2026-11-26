@@ -31,11 +31,15 @@ class ServiceImplTemplateRenderingTest {
     @Test
     void saveMethodCallsValidateSaveOnly() throws Exception {
         String rendered = renderServiceImpl(sampleTable());
+        String saveMethod = rendered.substring(
+            rendered.indexOf("public Long save("),
+            rendered.indexOf("public int delete(")
+        );
 
         assertTrue(rendered.contains("import com.g2rain.common.validation.Validations;"));
-        assertTrue(rendered.contains("Validations.validateSave(dto);"));
-        assertFalse(rendered.contains("validateDefault"));
-        assertFalse(rendered.contains("validateCreate"));
+        assertTrue(saveMethod.contains("Validations.validateSave(dto);"));
+        assertFalse(saveMethod.contains("validateDefault"));
+        assertFalse(saveMethod.contains("validateCreate"));
     }
 
     @Test

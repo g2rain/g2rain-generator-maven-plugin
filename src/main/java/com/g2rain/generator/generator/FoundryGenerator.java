@@ -87,6 +87,9 @@ import java.util.Map;
  * templates/
  * ├─ api.ftl           -> 输出: {EntityName}Api.java
  * ├─ selectDto.ftl     -> 输出: {EntityName}SelectDto.java
+ * ├─ dto.ftl           -> 输出: {EntityName}Dto.java
+ * ├─ addDto.ftl        -> 输出: {EntityName}AddDto.java
+ * ├─ editDto.ftl       -> 输出: {EntityName}EditDto.java
  * ├─ vo.ftl            -> 输出: {EntityName}Vo.java
  * ├─ service.ftl       -> 输出: {EntityName}Service.java
  * ├─ serviceImpl.ftl   -> 输出: {EntityName}ServiceImpl.java
