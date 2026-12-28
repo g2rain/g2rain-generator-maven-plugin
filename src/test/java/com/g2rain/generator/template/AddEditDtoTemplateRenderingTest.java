@@ -67,7 +67,7 @@ class AddEditDtoTemplateRenderingTest {
         Template template = configuration.getTemplate(templateName);
         StringWriter writer = new StringWriter();
         template.process(Map.of("config", config(), "table", table()), writer);
-        return writer.toString();
+        return writer.toString().replace("\r\n", "\n");
     }
 
     private static String fieldBlock(String rendered, String field) {
