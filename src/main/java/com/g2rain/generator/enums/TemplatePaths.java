@@ -128,6 +128,20 @@ public enum TemplatePaths {
     DTO("-biz", "dto.ftl", Constants.JAVA_FILE_DIR, ".dto", "{0}Dto.java", Constants.PATH_FORMAT, false),
 
     /**
+     * 新增入参 DTO 模板。
+     * <p>
+     * 模块、基础目录和包与 DTO 模板相同，输出文件名为实体名加 AddDto。
+     */
+    ADD_DTO("-biz", "addDto.ftl", Constants.JAVA_FILE_DIR, ".dto", "{0}AddDto.java", Constants.PATH_FORMAT, false),
+
+    /**
+     * 修改入参 DTO 模板。
+     * <p>
+     * 模块、基础目录和包与 DTO 模板相同，输出文件名为实体名加 EditDto。
+     */
+    EDIT_DTO("-biz", "editDto.ftl", Constants.JAVA_FILE_DIR, ".dto", "{0}EditDto.java", Constants.PATH_FORMAT, false),
+
+    /**
      * DAO 模板
      * <p>
      * 功能：生成 MyBatis DAO 接口
