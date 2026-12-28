@@ -48,6 +48,30 @@ class ValidationRuleHelperTest {
     }
 
     @Test
+    void addRequiredAnnotationsUseDefaultValidationGroup() {
+        ColumnInfo requiredString = column("role_name", "roleName", "String", false, false, 64);
+        ColumnInfo requiredNumber = column("organ_id", "organId", "Long", false, false, 0);
+        ColumnInfo nullableString = column("role_type", "roleType", "String", false, true, 32);
+
+        assertEquals("@NotBlank", helper.addRequiredAnnotation(requiredString));
+        assertEquals("@NotNull", helper.addRequiredAnnotation(requiredNumber));
+        assertEquals("", helper.addRequiredAnnotation(nullableString));
+    }
+
+    @Test
+    void addSchemaMarksOnlyRequiredColumnsWithoutSaveSuffix() {
+        ColumnInfo required = column("role_name", "roleName", "String", false, false, 64);
+        required.setColumnComment("角色名称");
+        ColumnInfo nullable = column("role_type", "roleType", "String", false, true, 32);
+        nullable.setColumnComment("角色类型");
+
+        assertEquals(", requiredMode = Schema.RequiredMode.REQUIRED", helper.addSchemaRequiredMode(required));
+        assertEquals("", helper.addSchemaRequiredMode(nullable));
+        assertEquals("角色名称", helper.addSchemaDescription(required));
+        assertEquals("角色类型", helper.addSchemaDescription(nullable));
+    }
+
+    @Test
     void sizeAnnotationOnlyForStringWithLength() {
         ColumnInfo withLength = column("role_name", "roleName", "String", false, true, 64);
         ColumnInfo withoutLength = column("role_name", "roleName", "String", false, true, 0);
